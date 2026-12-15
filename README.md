@@ -62,7 +62,7 @@ ASP.NET Core MVC ile yazılmış örnek bir e-ticaret sitesi. Müşteri tarafın
 Gerekenler: [.NET 9 SDK](https://dotnet.microsoft.com/download) ve SQL Server LocalDB (Visual Studio ile birlikte gelir) ya da SQL Server Express.
 
 ```bash
-git clone <depo-adresi>
+git clone https://github.com/HamzaNecare/ECommerceDemo.git
 cd ECommerceDemo
 dotnet run --project ECommerceDemo.WebUI
 ```
