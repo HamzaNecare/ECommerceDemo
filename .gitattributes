@@ -1,2 +1,6 @@
 # Satır sonları depoda tek biçimde tutulur, her bilgisayarda o sistemin biçimine çevrilir.
 * text=auto
+
+# Hazır tema ve kütüphaneler GitHub'ın dil istatistiğine sayılmaz; böylece projenin asıl dili (C#) görünür.
+ECommerceDemo.WebUI/wwwroot/admin/** linguist-vendored
+ECommerceDemo.WebUI/wwwroot/lib/** linguist-vendored
