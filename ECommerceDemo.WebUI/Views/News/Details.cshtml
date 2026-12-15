@@ -1,0 +1,21 @@
+﻿@model News
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<article class="mx-auto my-5" style="max-width: 900px">
+    <h1 class="text-center">@Model.Name</h1>
+    <p class="text-center text-body-secondary">@Model.CreateDate.ToShortDateString()</p>
+    @if (!string.IsNullOrWhiteSpace(Model.Image))
+    {
+        <img src="/Img/@Model.Image" alt="" class="img-fluid d-block mx-auto mb-4">
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <p class="lead" style="white-space: pre-line">@Model.Description</p>
+    }
+    <div class="text-center">
+        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-dark">Ürünlere Git</a>
+    </div>
+</article>

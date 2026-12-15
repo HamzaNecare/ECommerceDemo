@@ -1,0 +1,28 @@
+﻿@model IEnumerable<Category>
+
+@{
+    foreach (var anaKategori in Model.Where(c => c.IsActive && c.IsTopMenu && c.ParentId == 0))
+    {
+        var altKategoriler = Model.Where(c => c.IsActive && c.IsTopMenu && c.ParentId == anaKategori.Id).ToList();
+        if (altKategoriler.Count == 0)
+        {
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="/Categories/Index/@anaKategori.Id">@anaKategori.Name</a>
+            </li>
+            continue;
+        }
+        <li class="nav-item dropdown">
+            <a class="nav-link text-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                @anaKategori.Name
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/Categories/Index/@anaKategori.Id">Tümü</a></li>
+                <li><hr class="dropdown-divider"></li>
+                @foreach (var altKategori in altKategoriler)
+                {
+                    <li><a class="dropdown-item" href="/Categories/Index/@altKategori.Id">@altKategori.Name</a></li>
+                }
+            </ul>
+        </li>
+    }
+}

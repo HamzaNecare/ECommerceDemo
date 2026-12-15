@@ -1,0 +1,79 @@
+﻿<header>
+    <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ECommerceDemo</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-xl-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1 text-nowrap">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Anasayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Products" asp-action="Index">Ürünler</a>
+                    </li>
+                    @await Component.InvokeAsync("Categories")
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Brands" asp-action="Index">Markalar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Home" asp-action="ContactUs">İletişim</a>
+                    </li>
+                </ul>
+                <form asp-controller="Products" asp-action="Index" method="get" role="search" class="my-2 my-xl-0 mx-xl-2">
+                    <div class="input-group">
+                        <input type="search" name="q" maxlength="100" required class="form-control" placeholder="Ürün ara" aria-label="Ürün ara" />
+                        <button type="submit" class="btn btn-outline-dark" aria-label="Ara"><i class="bi bi-search"></i></button>
+                    </div>
+                </form>
+                <ul class="navbar-nav text-nowrap">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Cart" asp-action="Index">
+                            <i class="bi bi-cart"></i> Sepetim
+                            @if (CartHelper.GetCount(Context) > 0)
+                            {
+                                <span class="badge bg-primary rounded-pill">@CartHelper.GetCount(Context)</span>
+                            }
+                        </a>
+                    </li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Main" asp-action="Index">Admin</a>
+                            </li>
+                        }
+                        <li class="nav-item dropdown">
+                            <a class="nav-link text-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person"></i> <span class="d-inline-block text-truncate align-bottom" style="max-width: 10rem">@User.Identity.Name</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Index">Hesabım</a></li>
+                                <li><a class="dropdown-item" asp-controller="Orders" asp-action="Index">Siparişlerim</a></li>
+                                <li><a class="dropdown-item" asp-controller="Favorites" asp-action="Index">Favorilerim</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post">
+                                        <button type="submit" class="dropdown-item">Çıkış Yap</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Üye Ol</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

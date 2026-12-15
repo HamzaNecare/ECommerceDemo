@@ -1,0 +1,22 @@
+﻿@model FavoriteButtonViewModel
+
+@{
+    string returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form asp-area="" asp-controller="Favorites" asp-action="Index" method="post" class="favorite-form" data-product="@Model.ProductId">
+        <input type="hidden" name="id" value="@Model.ProductId" />
+        <input type="hidden" name="favorite" value="@(Model.IsFavorite ? "false" : "true")" />
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" class="favorite-button" aria-label="Favorilerime ekle" aria-pressed="@(Model.IsFavorite ? "true" : "false")">
+            <i class="bi @(Model.IsFavorite ? "bi-heart-fill" : "bi-heart")" aria-hidden="true"></i>
+        </button>
+    </form>
+}
+else
+{
+    <a asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" class="favorite-button" title="Favorilere eklemek için giriş yapın" aria-label="Favorilere eklemek için giriş yapın">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+    </a>
+}

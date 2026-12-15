@@ -1,0 +1,86 @@
+﻿@model ProductDetailViewModel
+
+<section class="container px-4 px-lg-5 my-5" id="yorumlar">
+    <h2 class="fw-bolder mb-3">Yorumlar</h2>
+
+    @if (TempData["YorumMesaj"] != null)
+    {
+        <div class="alert alert-success" role="alert">@TempData["YorumMesaj"]</div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            @if (Model.Reviews.Count == 0)
+            {
+                <p>Bu ürün için henüz yorum yok.</p>
+            }
+            else
+            {
+                <p class="fs-5">
+                    <partial name="_Stars" model="Model.AverageRating" />
+                    <strong>@Model.AverageRating.ToString("0.0")</strong>
+                    <span class="text-body-secondary">(@Model.Reviews.Count yorum)</span>
+                </p>
+                @foreach (var review in Model.Reviews)
+                {
+                    <div class="border-top py-3">
+                        <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+                            <partial name="_Stars" model="(double)review.Rating" />
+                            <strong>@review.Author</strong>
+                            <span class="text-body-secondary small">@review.CreateDate.ToString("d MMMM yyyy")</span>
+                        </div>
+                        <div class="text-break" style="white-space: pre-line">@review.Comment</div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="col-lg-5">
+            @if (Model.CanReview)
+            {
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="h5">@(Model.MyReview == null ? "Yorum Yaz" : "Yorumunuz")</h3>
+                        @if (Model.MyReview != null)
+                        {
+                            <p class="small text-body-secondary">
+                                @(Model.MyReview.IsApproved ? "Yorumunuz yayında. Değiştirirseniz yeniden onaylanana kadar yayından kalkar." : "Yorumunuz onay bekliyor.")
+                            </p>
+                        }
+                        <form asp-action="Details" asp-route-id="@Model.Product.Id" asp-fragment="yorumlar" method="post">
+                            <div class="mb-3">
+                                <label asp-for="ReviewForm.Rating" class="form-label"></label>
+                                <select asp-for="ReviewForm.Rating" class="form-select">
+                                    <option value="">Seçin</option>
+                                    <option value="5">5 - Çok iyi</option>
+                                    <option value="4">4 - İyi</option>
+                                    <option value="3">3 - Orta</option>
+                                    <option value="2">2 - Kötü</option>
+                                    <option value="1">1 - Çok kötü</option>
+                                </select>
+                                <span asp-validation-for="ReviewForm.Rating" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="ReviewForm.Comment" class="form-label"></label>
+                                <textarea asp-for="ReviewForm.Comment" class="form-control" rows="4"></textarea>
+                                <span asp-validation-for="ReviewForm.Comment" class="text-danger"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">@(Model.MyReview == null ? "Yorumu Gönder" : "Yorumu Güncelle")</button>
+                            <p class="small text-body-secondary mt-2 mb-0">Adınız ve soyadınızın ilk harfi yorumla birlikte görünür.</p>
+                        </form>
+                    </div>
+                </div>
+            }
+            else if (User.Identity?.IsAuthenticated == true)
+            {
+                <p class="text-body-secondary">Yalnızca bu ürünü satın alan üyeler yorum yazabilir.</p>
+            }
+            else
+            {
+                <p class="text-body-secondary">
+                    Bu ürünü satın aldıysanız yorum yazmak için
+                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@(Context.Request.Path + "#yorumlar")">giriş yapın</a>.
+                </p>
+            }
+        </div>
+    </div>
+</section>

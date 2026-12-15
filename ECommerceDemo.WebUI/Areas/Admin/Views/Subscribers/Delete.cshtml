@@ -1,0 +1,14 @@
+﻿@model Subscriber
+
+@{
+    ViewData["Title"] = "Abone Sil";
+}
+
+<h3>Abone silinecek onaylıyor musunuz?</h3>
+<hr />
+<p class="text-break">@Model.Email (@Model.CreateDate.ToString("g"))</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <input type="submit" value="Sil" class="btn btn-danger" /> |
+    <a asp-action="Index">Abone Listesi</a>
+</form>

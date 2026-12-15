@@ -1,0 +1,16 @@
+﻿@model Coupon
+
+@{
+    ViewData["Title"] = "Kupon Düzenle";
+}
+
+<hr />
+<div class="row">
+    <div class="col-md-8 col-xl-5">
+        <form asp-action="Edit" method="post">
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-link">Kupon Listesi</a>
+        </form>
+    </div>
+</div>

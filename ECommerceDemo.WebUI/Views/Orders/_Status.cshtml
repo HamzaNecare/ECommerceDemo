@@ -1,0 +1,80 @@
+﻿@model Order
+
+@{
+    var steps = new (OrderStatus Status, string Icon)[]
+    {
+        (OrderStatus.Preparing, "bi-box-seam"),
+        (OrderStatus.Shipped, "bi-truck"),
+        (OrderStatus.Delivered, "bi-house-check")
+    };
+}
+
+@if (OrderHelper.OpenStatuses.Contains(Model.Status))
+{
+    <ol class="order-steps">
+        @foreach (var step in steps)
+        {
+            <li class="@(step.Status <= Model.Status ? "done" : "")" aria-current="@(step.Status == Model.Status ? "step" : null)">
+                <i class="bi @step.Icon" aria-hidden="true"></i>
+                @Html.DisplayFor(m => step.Status)
+            </li>
+        }
+    </ol>
+}
+else
+{
+    <p class="fs-5"><span class="badge @OrderHelper.GetBadge(Model.Status)">@Html.DisplayFor(m => m.Status)</span></p>
+}
+
+@if (Model.StatusDate != null)
+{
+    <p class="text-body-secondary small">Son güncelleme: @Model.StatusDate.Value.ToString("g")</p>
+}
+
+@if (Model.Status != OrderStatus.Preparing && Model.Status != OrderStatus.Cancelled && (Model.CargoCompany != null || Model.TrackingNumber != null))
+{
+    <p id="kargoBilgisi">
+        <strong>Kargo:</strong> @Model.CargoCompany
+        @if (Model.TrackingNumber != null)
+        {
+            <span class="text-break">(Takip No: @Model.TrackingNumber)</span>
+        }
+    </p>
+}
+
+@if (Model.ReturnReason != null)
+{
+    <div class="alert alert-light border" id="iadeBilgisi">
+        <strong>@(Model.Status switch
+        {
+            OrderStatus.ReturnRequested => "İade isteğiniz inceleniyor.",
+            OrderStatus.Returned => "İade isteğiniz kabul edildi.",
+            _ => "İade isteğiniz kabul edilmedi."
+        })</strong>
+        <div class="text-break" style="white-space: pre-line">Nedeniniz: @Model.ReturnReason</div>
+        @if (Model.ReturnAnswer != null)
+        {
+            <div class="text-break" style="white-space: pre-line">Cevabımız: @Model.ReturnAnswer</div>
+        }
+    </div>
+}
+
+@if (OrderHelper.CanCancel(Model))
+{
+    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="collapse" data-bs-target="#iptalFormu" aria-expanded="false" aria-controls="iptalFormu">Siparişi İptal Et</button>
+    <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="collapse mt-3" id="iptalFormu">
+        <p class="mb-2">Sipariş iptal edilecek, bu işlem geri alınamaz. Emin misiniz?</p>
+        <button type="submit" class="btn btn-danger btn-sm">Evet, İptal Et</button>
+    </form>
+}
+else if (OrderHelper.CanReturn(Model))
+{
+    <button type="button" class="btn btn-outline-dark btn-sm" data-bs-toggle="collapse" data-bs-target="#iadeFormu" aria-expanded="false" aria-controls="iadeFormu">İade İste</button>
+    <span class="small text-body-secondary ms-2">Son gün: @OrderHelper.GetReturnDeadline(Model).ToString("d MMMM yyyy")</span>
+    <form asp-action="Return" asp-route-id="@Model.Id" method="post" class="collapse mt-3" id="iadeFormu">
+        <label for="reason" class="form-label">İade nedeni</label>
+        <textarea id="reason" name="reason" class="form-control mb-2" rows="3" maxlength="500" required></textarea>
+        <p class="small text-body-secondary mb-2">İade isteği siparişin tamamı için geçerlidir ve bir kez gönderilebilir.</p>
+        <button type="submit" class="btn btn-dark btn-sm">İade İsteğini Gönder</button>
+    </form>
+}

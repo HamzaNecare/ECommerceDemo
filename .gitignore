@@ -1,0 +1,21 @@
+# Derleme çıktıları ve düzenleyici dosyaları
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+
+# Uygulamanın çalışırken ürettiği dosyalar (simüle edilen e-postalar vb.)
+ECommerceDemo.WebUI/App_Data/
+
+# Panelden yüklenen görseller depoya girmez; yalnızca "ornek" klasörlerindeki örnek görseller paylaşılır.
+ECommerceDemo.WebUI/wwwroot/Img/**
+!ECommerceDemo.WebUI/wwwroot/Img/**/
+!ECommerceDemo.WebUI/wwwroot/Img/**/ornek/**
+
+# Eski bir yükleme hatasından kalan, wwwroot köküne "Img..." adıyla düşmüş dosyalar
+ECommerceDemo.WebUI/wwwroot/Img?*
+ECommerceDemo.WebUI/wwwrootImg*

@@ -1,0 +1,113 @@
+﻿@model ProductListViewModel
+
+@{
+    string path = Context.Request.PathBase + Context.Request.Path;
+    var filter = Model.Filter;
+}
+
+<h1 class="text-center mb-4">@Model.Title</h1>
+
+@if (Model.TotalCount > 0 || Model.HasFilter)
+{
+    <form method="get" action="@path" class="row g-2 align-items-end mb-4" id="urunFiltre">
+        <div class="col-12 col-md-6 col-lg">
+            <label for="filtreQ" class="form-label small mb-1">Ara</label>
+            <input type="search" name="q" id="filtreQ" value="@filter.Q" maxlength="100" class="form-control" placeholder="Ürün veya marka" />
+        </div>
+        @if (Model.Categories.Count > 0)
+        {
+            <div class="col-6 col-md-3 col-lg-2">
+                <label for="filtreKategori" class="form-label small mb-1">Kategori</label>
+                <select name="categoryId" id="filtreKategori" class="form-select">
+                    <option value="">Tümü</option>
+                    @foreach (var item in Model.Categories)
+                    {
+                        <option value="@item.Value" selected="@(item.Value == filter.CategoryId.ToString())">@item.Text</option>
+                    }
+                </select>
+            </div>
+        }
+        @if (Model.Brands.Count > 0)
+        {
+            <div class="col-6 col-md-3 col-lg-2">
+                <label for="filtreMarka" class="form-label small mb-1">Marka</label>
+                <select name="brandId" id="filtreMarka" class="form-select">
+                    <option value="">Tümü</option>
+                    @foreach (var item in Model.Brands)
+                    {
+                        <option value="@item.Value" selected="@(item.Value == filter.BrandId.ToString())">@item.Text</option>
+                    }
+                </select>
+            </div>
+        }
+        <div class="col-12 col-md-5 col-lg-3">
+            <label for="filtreEnAz" class="form-label small mb-1">Fiyat (₺)</label>
+            <div class="input-group">
+                <input type="number" name="minPrice" id="filtreEnAz" value="@filter.MinPrice" min="0" step="1" class="form-control" placeholder="En az" />
+                <input type="number" name="maxPrice" value="@filter.MaxPrice" min="0" step="1" class="form-control" placeholder="En çok" aria-label="En çok fiyat" />
+            </div>
+        </div>
+        <div class="col-8 col-md-5 col-lg-2">
+            <label for="filtreSira" class="form-label small mb-1">Sıralama</label>
+            <select name="sort" id="filtreSira" class="form-select" onchange="this.form.requestSubmit()">
+                @foreach (var item in Html.GetEnumSelectList<ProductSort>())
+                {
+                    <option value="@item.Value" selected="@(item.Value == filter.Sort.ToString("d"))">@item.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-4 col-md-2 col-lg-auto">
+            <button type="submit" class="btn btn-primary w-100">Uygula</button>
+        </div>
+    </form>
+}
+
+@if (Model.HasFilter)
+{
+    <p>
+        @if (filter.Q != null)
+        {
+            @:"@filter.Q" için
+        }
+        <strong>@Model.TotalCount</strong> ürün bulundu. <a href="@path">Filtreleri Temizle</a>
+    </p>
+}
+else if (Model.TotalCount == 0)
+{
+    <p class="text-center">Burada henüz ürün yok.</p>
+}
+
+<div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+    @foreach (var product in Model.Products)
+    {
+        <partial name="_ProductView" model="product" />
+    }
+</div>
+
+@if (Model.PageCount > 1)
+{
+    <nav aria-label="Sayfalar">
+        <ul class="pagination justify-content-center flex-wrap">
+            @if (filter.PageNo > 1)
+            {
+                <li class="page-item"><a class="page-link" rel="prev" href="@Model.PageUrl(filter.PageNo - 1)">Önceki</a></li>
+            }
+            @for (int i = Math.Max(1, filter.PageNo - 2); i <= Math.Min(Model.PageCount, filter.PageNo + 2); i++)
+            {
+                if (i == filter.PageNo)
+                {
+                    <li class="page-item active" aria-current="page"><span class="page-link">@i</span></li>
+                }
+                else
+                {
+                    <li class="page-item"><a class="page-link" href="@Model.PageUrl(i)">@i</a></li>
+                }
+            }
+            @if (filter.PageNo < Model.PageCount)
+            {
+                <li class="page-item"><a class="page-link" rel="next" href="@Model.PageUrl(filter.PageNo + 1)">Sonraki</a></li>
+            }
+        </ul>
+        <p class="text-center text-body-secondary small">Sayfa @filter.PageNo / @Model.PageCount</p>
+    </nav>
+}

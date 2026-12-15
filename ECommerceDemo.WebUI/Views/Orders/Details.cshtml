@@ -1,0 +1,45 @@
+﻿@model Order
+
+@{
+    ViewData["Title"] = "Sipariş No: " + Model.Id;
+}
+
+<h1 class="text-center mb-4">Sipariş No: @Model.Id</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success" role="alert">@TempData["Mesaj"]</div>
+}
+@if (TempData["Uyari"] != null)
+{
+    <div class="alert alert-warning" role="alert">@TempData["Uyari"]</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <h2 class="h4">Ürünler</h2>
+        <partial name="_OrderLines" model="Model" />
+    </div>
+    <div class="col-lg-5">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h4">Sipariş Durumu</h2>
+                <partial name="_Status" model="Model" />
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <p><strong>Tarih:</strong> @Model.CreateDate.ToString("g")</p>
+                <p><strong>Ödeme:</strong> @Model.PaymentType</p>
+                <p class="mb-1"><strong>Teslimat:</strong> @Model.FullName, @Model.Phone</p>
+                <p style="white-space: pre-line">@Model.Address
+@Model.District / @Model.City</p>
+                @if (!string.IsNullOrWhiteSpace(Model.Note))
+                {
+                    <p class="mb-0"><strong>Not:</strong> @Model.Note</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="Index" class="btn btn-outline-dark mt-3">Siparişlerim</a>

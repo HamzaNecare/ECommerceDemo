@@ -1,0 +1,22 @@
+﻿@model FooterLinksViewModel
+
+<div class="col-6 col-md-2 mb-3">
+    <h5>Markalar</h5>
+    <ul class="nav flex-column">
+        @foreach (var brand in Model.Brands)
+        {
+            <li class="nav-item mb-2"><a href="/Brands/Details/@brand.Id" class="nav-link p-0 text-body-secondary">@brand.Name</a></li>
+        }
+        <li class="nav-item mb-2"><a href="/Brands" class="nav-link p-0 text-body-secondary">Tüm Markalar</a></li>
+    </ul>
+</div>
+<div class="col-6 col-md-3 mb-3">
+    <h5>Kategoriler</h5>
+    <ul class="nav flex-column">
+        @foreach (var category in Model.Categories)
+        {
+            <li class="nav-item mb-2"><a href="/Categories/Index/@category.Id" class="nav-link p-0 text-body-secondary">@category.Name</a></li>
+        }
+        <li class="nav-item mb-2"><a href="/Products" class="nav-link p-0 text-body-secondary">Tüm Ürünler</a></li>
+    </ul>
+</div>

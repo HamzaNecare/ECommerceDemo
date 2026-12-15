@@ -1,0 +1,42 @@
+﻿@model Product
+
+<div class="col mb-5">
+    <div class="card h-100">
+        @if (Model.DiscountPercent > 0)
+        {
+            <span class="badge bg-danger position-absolute top-0 end-0 m-2">%@Model.DiscountPercent indirim</span>
+        }
+        <div class="position-absolute top-0 start-0 m-2">
+            @await Component.InvokeAsync("FavoriteButton", new { productId = Model.Id })
+        </div>
+        <!-- Product image-->
+        <a href="/Products/Details/@Model.Id">
+            <img class="card-img-top" src="/Img/Products/@Model.Image" alt="@Model.Name">
+        </a>
+        <!-- Product details-->
+        <div class="card-body p-4">
+            <div class="text-center">
+                <!-- Product name-->
+                <h5 class="fw-bolder">@Model.Name</h5>
+                <!-- Product price-->
+                <partial name="_Price" model="Model" />
+            </div>
+        </div>
+        <!-- Product actions-->
+        <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+            <div class="text-center">
+                @if (Model.Stock > 0)
+                {
+                    <form asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Id" method="post">
+                        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                        <button type="submit" class="btn btn-outline-dark mt-auto">Sepete Ekle</button>
+                    </form>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-outline-secondary mt-auto" disabled>Stokta Yok</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

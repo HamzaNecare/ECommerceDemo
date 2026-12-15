@@ -1,0 +1,24 @@
+﻿@model Order
+
+@foreach (var line in Model.Lines)
+{
+    <div class="d-flex justify-content-between gap-3 border-bottom py-2">
+        <span>@line.ProductName <span class="text-body-secondary">@line.UnitPrice.ToString("c") x @line.Quantity</span></span>
+        <span class="text-nowrap">@line.Total.ToString("c")</span>
+    </div>
+}
+@if (Model.Discount > 0)
+{
+    <div class="d-flex justify-content-between pt-3">
+        <span>Ara toplam</span>
+        <span class="text-nowrap">@((Model.TotalPrice + Model.Discount).ToString("c"))</span>
+    </div>
+    <div class="d-flex justify-content-between text-success">
+        <span>İndirim (@Model.CouponCode)</span>
+        <span class="text-nowrap">-@Model.Discount.ToString("c")</span>
+    </div>
+}
+<div class="d-flex justify-content-between py-3 fs-5">
+    <span>Toplam</span>
+    <strong class="text-nowrap">@Model.TotalPrice.ToString("c")</strong>
+</div>

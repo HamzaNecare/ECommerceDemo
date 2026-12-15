@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Gizlilik Politikası";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Gizlilik Politikası</h1>
+        <p>Bu sayfa, siteyi kullanırken hangi bilgilerinizin alındığını ve ne için kullanıldığını açıklar.</p>
+
+        <h2 class="h4 mt-4">Aldığımız bilgiler</h2>
+        <ul>
+            <li><strong>Üyelik:</strong> ad, soyad, e-posta adresi ve isterseniz telefon numarası. Şifreniz geri okunamayacak biçimde saklanır.</li>
+            <li><strong>Sipariş:</strong> teslim alacak kişinin adı, telefonu ve adresi, sipariş notu, aldığınız ürünler ve iade isterseniz nedeni.</li>
+            <li><strong>İletişim formu:</strong> ad, soyad, mesajınız ve isterseniz e-posta adresiniz ile telefonunuz.</li>
+            <li><strong>Favoriler:</strong> favorilerinize eklediğiniz ürünler.</li>
+            <li><strong>Ürün yorumu:</strong> puanınız ve yorumunuz. Yayınlandığında adınız ve soyadınızın ilk harfiyle görünür.</li>
+            <li><strong>Bülten:</strong> e-posta adresiniz.</li>
+            <li><strong>Güvenlik:</strong> giriş yaparken ve şifre sıfırlarken IP adresiniz. Çok sayıda deneme yapılmasını engellemek için en fazla 15 dakika tutulur, kaydedilmez.</li>
+        </ul>
+
+        <h2 class="h4 mt-4">Bilgileri ne için kullanıyoruz?</h2>
+        <ul>
+            <li>Üyeliğinizi açmak ve siparişinizi hazırlayıp teslim etmek için. Ad, telefon ve adres bilgisi teslimat için kargo firmasına verilir.</li>
+            <li>Siparişinizin durumunu bildiren ve istediğinizde şifrenizi sıfırlamanızı sağlayan e-postaları göndermek için.</li>
+            <li>İletişim formundan yazdığınızda size cevap vermek için.</li>
+            <li>Yalnızca bültene abone olduysanız, kampanya duyuruları göndermek için.</li>
+        </ul>
+
+        <h2 class="h4 mt-4">Çerezler</h2>
+        <p>Sitede yalnızca sitenin çalışması için gereken çerezler kullanılır. Reklam veya izleme çerezi yoktur.</p>
+        <ul>
+            <li><strong>Oturum çerezi:</strong> giriş yaptığınızda sizi tanır.</li>
+            <li><strong>Sepet çerezleri:</strong> sepetinizdeki ürünleri ve kupon kodunuzu 30 gün boyunca hatırlar.</li>
+            <li><strong>Güvenlik ve mesaj çerezleri:</strong> formların güvenle gönderilmesini ve işlem sonucunun size gösterilmesini sağlar.</li>
+        </ul>
+        <p>Sitedeki simgeler jsDelivr adlı dış bir hizmetten yüklenir. Bu sırada tarayıcınız o hizmete bağlanır ve IP adresiniz oraya iletilir.</p>
+
+        <h2 class="h4 mt-4">Haklarınız</h2>
+        <p>
+            6698 sayılı Kişisel Verilerin Korunması Kanunu'na göre hakkınızda hangi bilgilerin tutulduğunu öğrenebilir, yanlış bilgilerin düzeltilmesini,
+            bilgilerinizin silinmesini veya bülten aboneliğinizin sonlandırılmasını isteyebilirsiniz.
+            Bunun için <a asp-controller="Home" asp-action="ContactUs">iletişim formundan</a> bize yazın.
+            Üyelik bilgilerinizi <a asp-controller="Account" asp-action="Index">Hesabım</a> sayfasından kendiniz de güncelleyebilirsiniz.
+        </p>
+    </div>
+</div>

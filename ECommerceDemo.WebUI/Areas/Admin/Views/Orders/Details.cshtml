@@ -1,0 +1,101 @@
+﻿@using ECommerceDemo.Utils
+@model Order
+
+@{
+    ViewData["Title"] = "Sipariş No: " + Model.Id;
+}
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success" role="alert">@TempData["Mesaj"]</div>
+}
+@if (TempData["Uyari"] != null)
+{
+    <div class="alert alert-warning" role="alert">@TempData["Uyari"]</div>
+}
+
+<hr />
+<div class="row g-4">
+    <div class="col-lg-7">
+        <h2 class="h4">Ürünler</h2>
+        <partial name="_OrderLines" model="Model" />
+    </div>
+    <div class="col-lg-5">
+        <h2 class="h4">Durum: @Html.DisplayFor(model => model.Status)</h2>
+        @if (Model.StatusDate != null)
+        {
+            <p class="small text-muted">Son güncelleme: @Model.StatusDate.Value.ToString("g")</p>
+        }
+        @if (Model.ReturnReason != null)
+        {
+            <div class="alert alert-light border">
+                <div class="text-break" style="white-space: pre-line"><strong>İade nedeni:</strong> @Model.ReturnReason</div>
+                @if (Model.ReturnAnswer != null)
+                {
+                    <div class="text-break" style="white-space: pre-line"><strong>Cevabınız:</strong> @Model.ReturnAnswer</div>
+                }
+            </div>
+        }
+
+        @if (Model.Status == OrderStatus.ReturnRequested)
+        {
+            <form asp-action="AnswerReturn" asp-route-id="@Model.Id" method="post">
+                <label for="answer" class="form-label">Müşteriye cevap</label>
+                <textarea id="answer" name="answer" class="form-control mb-2" rows="3" maxlength="500"></textarea>
+                <button type="submit" name="accepted" value="true" class="btn btn-success">İadeyi Kabul Et</button>
+                <button type="submit" name="accepted" value="false" class="btn btn-outline-danger">Reddet</button>
+                <p class="small text-muted mt-1">Kabul edilince ürünler stoğa geri eklenir. Reddederken nedenini yazmanız gerekir.</p>
+            </form>
+        }
+        else if (!OrderHelper.OpenStatuses.Contains(Model.Status))
+        {
+            <p>İptal veya iade edilmiş siparişin durumu değiştirilemez.</p>
+        }
+        else
+        {
+            <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post">
+                <div class="mb-2">
+                    <label for="status" class="form-label">Yeni durum</label>
+                    <select id="status" name="status" class="form-select">
+                        @foreach (var item in Html.GetEnumSelectList<OrderStatus>().Where(i => OrderHelper.ManualStatuses.Contains((OrderStatus)int.Parse(i.Value))))
+                        {
+                            <option value="@item.Value" selected="@(item.Value == ((int)Model.Status).ToString())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-sm-6">
+                        <label asp-for="CargoCompany" class="form-label"></label>
+                        <input asp-for="CargoCompany" name="cargoCompany" class="form-control" maxlength="50" list="kargoFirmalari" autocomplete="off" />
+                        <datalist id="kargoFirmalari">
+                            <option value="Aras Kargo"></option>
+                            <option value="DHL eCommerce"></option>
+                            <option value="PTT Kargo"></option>
+                            <option value="Sürat Kargo"></option>
+                            <option value="Yurtiçi Kargo"></option>
+                        </datalist>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="TrackingNumber" class="form-label"></label>
+                        <input asp-for="TrackingNumber" name="trackingNumber" class="form-control" maxlength="50" autocomplete="off" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Güncelle</button>
+                <p class="small text-muted mt-1">Durum değişince müşteriye e-posta hazırlanır. "İptal Edildi" seçilirse ürünler stoğa geri eklenir ve durum bir daha değiştirilemez.</p>
+            </form>
+        }
+
+        <h2 class="h4 mt-4">Teslimat</h2>
+        <p class="mb-1">@Model.FullName, @Model.Phone</p>
+        <p style="white-space: pre-line">@Model.Address
+@Model.District / @Model.City</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Note))
+        {
+            <p><strong>Not:</strong> @Model.Note</p>
+        }
+        <p class="mb-1"><strong>Üye:</strong> @Model.AppUser?.Name @Model.AppUser?.Surname (@Model.AppUser?.Email)</p>
+        <p class="mb-1"><strong>Ödeme:</strong> @Model.PaymentType</p>
+        <p><strong>Tarih:</strong> @Model.CreateDate.ToString("g")</p>
+    </div>
+</div>
+<a asp-action="Index">Sipariş Listesi</a>

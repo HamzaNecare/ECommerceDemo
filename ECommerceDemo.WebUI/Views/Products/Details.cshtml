@@ -1,0 +1,75 @@
+﻿@model ProductDetailViewModel
+
+@{
+    ViewData["Title"] = Model.Product.Name;
+}
+<!-- Product section-->
+<section class="">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="row gx-4 gx-lg-5 align-items-center">
+            <div class="col-md-6">
+                <partial name="_Gallery" model="Model" />
+            </div>
+            <div class="col-md-6">
+                <div class="small mb-1">SKU: @Model.Product.ProductCode</div>
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                    <h1 class="display-5 fw-bolder">@Model.Product.Name</h1>
+                    @await Component.InvokeAsync("FavoriteButton", new { productId = Model.Product.Id })
+                </div>
+                @if (Model.Product.Brand?.IsActive == true)
+                {
+                    <p class="mb-2">Marka: <a asp-controller="Brands" asp-action="Details" asp-route-id="@Model.Product.BrandId">@Model.Product.Brand.Name</a></p>
+                }
+                @if (Model.Reviews.Count > 0)
+                {
+                    <p class="mb-2">
+                        <partial name="_Stars" model="Model.AverageRating" />
+                        <a href="#yorumlar">@Model.Reviews.Count yorum</a>
+                    </p>
+                }
+                <div class="fs-5 mb-5">
+                    <partial name="_Price" model="Model.Product" />
+                    @if (Model.Product.DiscountPercent > 0)
+                    {
+                        <span class="badge bg-danger ms-1">%@Model.Product.DiscountPercent indirim</span>
+                    }
+                </div>
+                <p class="lead">@Model.Product.Description</p>
+                @if (Model.Product.Stock > 0)
+                {
+                    <form asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Product.Id" method="post" class="d-flex">
+                        <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                        <input class="form-control text-center me-3" id="inputQuantity" name="quantity" type="number" value="1" min="1" max="@CartHelper.GetLimit(Model.Product)" required aria-label="Adet" style="max-width: 5rem">
+                        <button class="btn btn-outline-dark flex-shrink-0" type="submit">
+                            <i class="bi-cart-fill me-1"></i>
+                            Sepete Ekle
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-outline-secondary" disabled>Stokta Yok</button>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<partial name="_Reviews" model="Model" />
+
+<!-- Related items section-->
+<section class="py-5 bg-light">
+    <div class="container px-4 px-lg-5 mt-5">
+        <h2 class="fw-bolder mb-4">İlişkili Ürünler</h2>
+        <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+            @foreach (var product in Model.RelatedProducts)
+            {
+                <partial name="_ProductView" model="product" />
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

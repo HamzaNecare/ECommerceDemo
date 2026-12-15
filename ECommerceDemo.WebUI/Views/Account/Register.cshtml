@@ -1,0 +1,63 @@
+﻿@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Üye Ol";
+}
+
+<div class="card auth-card auth-card-wide">
+    <div class="card-body p-4 p-sm-5">
+        <div class="text-center mb-4">
+            <span class="auth-icon" aria-hidden="true"><i class="bi bi-person-plus"></i></span>
+            <h1 class="h3 mt-3 mb-1">Üye Ol</h1>
+            <p class="text-body-secondary mb-0">Siparişlerinizi takip etmek ve favorilerinizi saklamak için hesap oluşturun.</p>
+        </div>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" autocomplete="given-name" autofocus />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Surname" class="form-label"></label>
+                    <input asp-for="Surname" class="form-control" autocomplete="family-name" />
+                    <span asp-validation-for="Surname" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" class="form-control" type="tel" autocomplete="tel" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" aria-describedby="sifreKurali" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="PasswordConfirm" class="form-label"></label>
+                    <input asp-for="PasswordConfirm" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="PasswordConfirm" class="text-danger"></span>
+                </div>
+            </div>
+            <p id="sifreKurali" class="form-text mt-n2 mb-4">Şifreniz en az 8 karakter olmalı.</p>
+            <button type="submit" class="btn btn-primary w-100">Üye Ol</button>
+        </form>
+    </div>
+    <div class="card-footer text-center py-3">
+        Zaten üye misiniz? <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Giriş Yap</a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

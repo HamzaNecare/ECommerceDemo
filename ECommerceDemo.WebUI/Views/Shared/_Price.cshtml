@@ -1,0 +1,7 @@
+﻿@model Product
+
+@if (Model.DiscountPercent > 0)
+{
+    <span class="text-decoration-line-through text-body-secondary me-1"><span class="visually-hidden">Eski fiyat: </span>@Model.OldPrice!.Value.ToString("c")</span>
+}
+<span>@Model.Price.ToString("c")</span>

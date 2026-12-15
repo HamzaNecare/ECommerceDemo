@@ -1,0 +1,44 @@
+﻿@model Coupon
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3">
+    <label asp-for="Code" class="form-label"></label>
+    <input asp-for="Code" class="form-control text-uppercase" required maxlength="30" autocomplete="off" placeholder="INDIRIM10" />
+    <span asp-validation-for="Code" class="text-danger"></span>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-6">
+        <label asp-for="Type" class="form-label"></label>
+        <select asp-for="Type" asp-items="Html.GetEnumSelectList<CouponType>()" class="form-select"></select>
+        <span asp-validation-for="Type" class="text-danger"></span>
+    </div>
+    <div class="col-6">
+        <label asp-for="Value" class="form-label"></label>
+        <input asp-for="Value" class="form-control" required inputmode="decimal" />
+        <span asp-validation-for="Value" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="MinTotal" class="form-label"></label>
+    <input asp-for="MinTotal" class="form-control" inputmode="decimal" />
+    <div class="form-text">Boşsa her tutarda geçerlidir.</div>
+    <span asp-validation-for="MinTotal" class="text-danger"></span>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-6">
+        <label asp-for="EndDate" class="form-label"></label>
+        <input asp-for="EndDate" class="form-control" />
+        <div class="form-text">Boşsa süresizdir.</div>
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+    <div class="col-6">
+        <label asp-for="UsageLimit" class="form-label"></label>
+        <input asp-for="UsageLimit" class="form-control" min="1" />
+        <div class="form-text">Boşsa sınırsızdır. Her üye en fazla bir kez kullanır.</div>
+        <span asp-validation-for="UsageLimit" class="text-danger"></span>
+    </div>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label"></label>
+</div>

@@ -1,0 +1,29 @@
+﻿@model ErrorViewModel
+@{
+    // Veritabanına ulaşılamadığında da açılabilsin diye bu sayfa ortak düzeni, menüyü ve stil dosyalarını kullanmaz.
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bir Sorun Oluştu - ECommerceDemo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; color: #212529; text-align: center; margin: 4rem 1rem; line-height: 1.5; }
+        .hata-no { color: #6c757d; font-size: .875rem; overflow-wrap: anywhere; }
+        a { display: inline-block; padding: .5rem 1rem; border-radius: .375rem; background: #1b6ec2; color: #fff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Bir Sorun Oluştu</h1>
+        <p>İşleminiz tamamlanamadı. Lütfen biraz sonra tekrar deneyin.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="hata-no">Hata numarası: <code>@Model.RequestId</code></p>
+        }
+        <a href="/">Anasayfaya Dön</a>
+    </main>
+</body>
+</html>

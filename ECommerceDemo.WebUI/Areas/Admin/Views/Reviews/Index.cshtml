@@ -1,0 +1,65 @@
+﻿@model IEnumerable<ProductReview>
+
+@{
+    ViewData["Title"] = "Yorumlar";
+}
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success" role="alert">@TempData["Mesaj"]</div>
+}
+@if (TempData["Uyari"] != null)
+{
+    <div class="alert alert-warning" role="alert">@TempData["Uyari"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>Henüz yorum yok.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Product)</th>
+                    <th>@Html.DisplayNameFor(model => model.AppUser)</th>
+                    <th>@Html.DisplayNameFor(model => model.Rating)</th>
+                    <th>@Html.DisplayNameFor(model => model.Comment)</th>
+                    <th>@Html.DisplayNameFor(model => model.CreateDate)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><a asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId" target="_blank">@item.Product?.Name</a></td>
+                        <td>@item.AppUser?.Name @item.AppUser?.Surname</td>
+                        <td class="text-nowrap">@item.Rating / 5</td>
+                        <td class="text-break" style="white-space: pre-line; min-width: 14rem">@item.Comment</td>
+                        <td>@item.CreateDate.ToString("g")</td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <form asp-action="SetApproval" asp-route-id="@item.Id" method="post">
+                                    <input type="hidden" name="version" value="@item.CreateDate.Ticks" />
+                                    <input type="hidden" name="approved" value="@(item.IsApproved ? "false" : "true")" />
+                                    @if (item.IsApproved)
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">Yayından Kaldır</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                                    }
+                                </form>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

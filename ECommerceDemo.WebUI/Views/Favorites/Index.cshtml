@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Favorilerim";
+}
+
+<h1 class="text-center mb-4">Favorilerim</h1>
+
+@if (!Model.Any())
+{
+    <div class="text-center my-5">
+        <p>Henüz favori ürününüz yok. Beğendiğiniz ürünün kalp simgesine basarak ekleyebilirsiniz.</p>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Ürünlere Git</a>
+    </div>
+}
+else
+{
+    <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4">
+        @foreach (var product in Model)
+        {
+            <partial name="_ProductView" model="product" />
+        }
+    </div>
+}

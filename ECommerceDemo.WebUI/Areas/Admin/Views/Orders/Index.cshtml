@@ -1,0 +1,56 @@
+﻿@using ECommerceDemo.Utils
+@model IEnumerable<Order>
+
+@{
+    ViewData["Title"] = "Siparişler";
+}
+
+@if (TempData["Uyari"] != null)
+{
+    <div class="alert alert-warning" role="alert">@TempData["Uyari"]</div>
+}
+
+<form method="get" class="d-flex gap-2 mb-3" style="max-width: 24rem">
+    <select name="status" class="form-select" aria-label="Sipariş durumu">
+        <option value="">Tüm siparişler</option>
+        @foreach (var item in Html.GetEnumSelectList<OrderStatus>())
+        {
+            <option value="@item.Value" selected="@(item.Value == ((int?)(OrderStatus?)ViewData["Status"]).ToString())">@item.Text</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-outline-primary">Göster</button>
+</form>
+
+@if (!Model.Any())
+{
+    <p>Sipariş yok.</p>
+}
+<table class="table table-hover table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Id)</th>
+            <th>@Html.DisplayNameFor(model => model.CreateDate)</th>
+            <th>@Html.DisplayNameFor(model => model.FullName)</th>
+            <th>@Html.DisplayNameFor(model => model.City)</th>
+            <th>@Html.DisplayNameFor(model => model.TotalPrice)</th>
+            <th>@Html.DisplayNameFor(model => model.PaymentType)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.CreateDate.ToString("g")</td>
+                <td>@item.FullName</td>
+                <td>@item.City</td>
+                <td>@item.TotalPrice.ToString("c")</td>
+                <td>@item.PaymentType</td>
+                <td><span class="badge @OrderHelper.GetBadge(item.Status)">@Html.DisplayFor(modelItem => item.Status)</span></td>
+                <td><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Detay</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

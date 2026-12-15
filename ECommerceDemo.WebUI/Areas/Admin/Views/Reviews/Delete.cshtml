@@ -1,0 +1,15 @@
+﻿@model ProductReview
+
+@{
+    ViewData["Title"] = "Yorum Sil";
+}
+
+<h3>Yorum silinecek onaylıyor musunuz?</h3>
+<hr />
+<p>@Model.Product?.Name, @Model.AppUser?.Name @Model.AppUser?.Surname, @Model.Rating / 5 puan (@Model.CreateDate.ToString("g"))</p>
+<p class="text-break" style="white-space: pre-line">@Model.Comment</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <input type="submit" value="Sil" class="btn btn-danger" /> |
+    <a asp-action="Index">Yorum Listesi</a>
+</form>
